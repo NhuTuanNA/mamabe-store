@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MamaBé Store — Mẹ & Bé Yêu</title>
+<meta name="description" content="Shop mẹ và bé uy tín — Sản phẩm chất lượng, giá tốt, giao hàng nhanh toàn quốc."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ═══ ANNOUNCEMENT ═══ -->
+<div id="announce">
+  <span id="ann-txt">🎉 Freeship đơn từ 300k! Ưu đãi hôm nay giảm đến 30%</span>
+  <button onclick="this.parentElement.style.display='none'">×</button>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-top container">
+    <a class="logo" href="#" onclick="goHome(); return false">
+      <span class="logo-ico">🍼</span><span>MamaBé</span>
+    </a>
+    <div class="search">
+      <input id="srch" type="text" placeholder="Tìm sản phẩm cho mẹ và bé..." oninput="doSearch(this.value)"/>
+      <button class="search-btn" onclick="doSearch(document.getElementById('srch').value)">🔍</button>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn-call" id="btnCall" href="tel:0909000000">📞 Gọi ngay</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span class="cart-pill" id="cartN">0</span>
+      </button>
+    </div>
+    <button class="mob-menu" onclick="document.querySelector('.mob-search').classList.toggle('open')">☰</button>
+  </div>
+
+  <!-- Mobile search -->
+  <div class="mob-search">
+    <input type="text" placeholder="Tìm sản phẩm..." oninput="doSearch(this.value)"/>
+  </div>
+
+  <!-- Category nav -->
+  <nav class="cat-nav">
+    <div class="cat-inner" id="catNav">
+      <button class="cat-btn on" onclick="filterCat('all', this)">🏠 Tất cả</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══ CART SIDEBAR ═══ -->
+<div class="cart-ovl" id="cartOvl" onclick="toggleCart()"></div>
+<aside class="cart-side" id="cartSide">
+  <div class="cart-hdr">
+    <h3>🛒 Giỏ hàng</h3>
+    <button onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">🛒 Giỏ hàng trống</div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-tot">Tổng: <strong id="cartTot">0đ</strong></div>
+    <button class="btn-checkout" onclick="goCheckout()">Đặt hàng ngay →</button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main id="main">
+
+  <!-- ── HOME PAGE ── -->
+  <div id="pgHome">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-in container">
+        <div class="hero-text">
+          <div class="hero-badge">✨ Cập nhật hàng tuần</div>
+          <h1>Yêu thương bé<br/><em>từng sản phẩm</em></h1>
+          <p>Hàng ngàn sản phẩm chất lượng cho mẹ bầu và bé yêu. Chọn lọc kỹ, giá tốt, giao nhanh toàn quốc.</p>
+          <div class="hero-btns">
+            <button class="btn-pri" onclick="scrollToShop()">Mua ngay 🛍️</button>
+            <a class="btn-sec" id="heroZalo" href="#" target="_blank">💬 Tư vấn Zalo</a>
+          </div>
+        </div>
+        <div class="hero-vis">
+          <div class="blob"></div>
+          <span class="float f1">🍼</span>
+          <span class="float f2">🧸</span>
+          <span class="float f3">💛</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaigns -->
+    <div class="campaigns container" id="campaigns"></div>
+
+    <!-- Featured -->
+    <section class="sec" id="secFeatured">
+      <div class="container">
+        <div class="sec-hdr">
+          <h2>⭐ Sản phẩm nổi bật</h2>
+          <button class="see-all" onclick="filterCat('all', null)">Xem tất cả →</button>
+        </div>
+        <div class="pgrid" id="gridFeat"></div>
+      </div>
+    </section>
+
+    <!-- All products -->
+    <section class="sec" id="secShop">
+      <div class="container">
+        <div class="sec-hdr">
+          <h2 id="shopTitle">🛍️ Tất cả sản phẩm</h2>
+          <select class="sort-sel" onchange="doSort(this.value)">
+            <option value="">Mặc định</option>
+            <option value="asc">Giá tăng dần</option>
+            <option value="desc">Giá giảm dần</option>
+            <option value="new">Mới nhất</option>
+          </select>
+        </div>
+        <div class="pgrid" id="gridMain"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </section>
+  </div><!-- /pgHome -->
+
+  <!-- ── PRODUCT DETAIL ── -->
+  <div id="pgDet" style="display:none">
+    <div class="det-wrap container">
+      <button class="back-btn" onclick="goHome()">← Quay lại</button>
+      <div class="det-grid" id="detContent"></div>
+    </div>
+  </div>
+
+  <!-- ── CHECKOUT ── -->
+  <div id="pgCo" style="display:none">
+    <div class="co-wrap container">
+      <button class="back-btn" onclick="goHome()">← Tiếp tục mua</button>
+      <div class="co-grid">
+        <div class="co-form">
+          <h2>📋 Thông tin đặt hàng</h2>
+          <form onsubmit="submitOrder(event)">
+            <div class="fg">
+              <label>Họ và tên *</label>
+              <input id="oName" required placeholder="Nguyễn Thị Mai"/>
+            </div>
+            <div class="fg">
+              <label>Số điện thoại *</label>
+              <input id="oPhone" type="tel" required placeholder="0909 xxx xxx"/>
+            </div>
+            <div class="fg">
+              <label>Địa chỉ giao hàng *</label>
+              <textarea id="oAddr" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"></textarea>
+            </div>
+            <div class="fg">
+              <label>Ghi chú</label>
+              <textarea id="oNote" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
+            </div>
+            <button class="btn-submit" type="submit" id="submitBtn">✅ Xác nhận đặt hàng</button>
+          </form>
+        </div>
+        <div class="co-sum">
+          <h3>🛒 Đơn hàng</h3>
+          <div id="coItems"></div>
+          <div class="co-total">Tổng: <strong id="coTot"></strong></div>
+          <div class="co-note">💬 Chúng tôi sẽ liên hệ xác nhận qua Zalo/điện thoại trong vòng 30 phút.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ORDER SUCCESS ── -->
+  <div id="pgOk" style="display:none">
+    <div class="ok-wrap container">
+      <div class="ok-card">
+        <div class="ok-ico">🎉</div>
+        <h2>Đặt hàng thành công!</h2>
+        <p>Cảm ơn bạn đã tin tưởng MamaBé Store.<br/>Chúng tôi sẽ liên hệ xác nhận đơn sớm nhất.</p>
+        <div class="ok-id" id="okId"></div>
+        <div class="ok-acts">
+          <a class="btn-zalo" id="okZalo" href="#" target="_blank">💬 Chat Zalo ngay</a>
+          <button class="btn-pri" onclick="goHome()">🛍️ Mua tiếp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="ftr">
+  <div class="ftr-in container">
+    <div class="ftr-brand">
+      <div class="logo">🍼 <span>MamaBé</span></div>
+      <p>Shop mẹ và bé uy tín — Chất lượng tạo nên tin tưởng.</p>
+      <div class="socials">
+        <a id="fFb"    href="#" target="_blank">📘 Facebook</a>
+        <a id="fZalo"  href="#" target="_blank">💬 Zalo</a>
+        <a id="fPhone" href="#">📞 Hotline</a>
+      </div>
+    </div>
+    <div>
+      <h4>Danh mục</h4>
+      <div class="ftr-cat" id="ftrCat"></div>
+    </div>
+    <div>
+      <h4>Hỗ trợ</h4>
+      <div class="ftr-inf">
+        <p>📞 <span id="fPhoneTxt">0909 000 000</span></p>
+        <p>🕐 8:00 – 21:00 hàng ngày</p>
+        <p>🚚 Giao hàng toàn quốc</p>
+        <p>🔄 Đổi trả trong 7 ngày</p>
+      </div>
+    </div>
+  </div>
+  <div class="ftr-btm">© 2026 MamaBé Store. Made with ❤️ for Vietnamese moms.</div>
+</footer>
+
+<!-- Loading & Toast -->
+<div id="loader">
+  <div class="spin">🍼</div>
+  <div class="load-txt">Đang tải...</div>
+</div>
+<div id="toast"></div>
+
+<!-- Scripts — thứ tự quan trọng -->
+<script src="js/state.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+<script>
+  // Boot
+  window.addEventListener('DOMContentLoaded', async () => {
+    await loadData();
+    renderAll();
+    document.getElementById('loader').classList.add('hide');
+  });
+</script>
+
+</body>
+</html>
